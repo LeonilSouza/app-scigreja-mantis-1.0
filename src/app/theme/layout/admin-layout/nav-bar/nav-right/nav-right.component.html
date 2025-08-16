@@ -1,0 +1,103 @@
+<ul class="list-unstyled">
+
+  <li class="dropdown pc-h-item" (click)="toggleFullscreen()">
+    <a href="javascript:" class="pc-head-link me-0">
+      @if (screenFull === true) {
+      <i antIcon type="fullscreen" theme="outline"></i>
+      } @else {
+      <i antIcon type="fullscreen-exit" theme="outline"></i>
+      }
+    </a>
+  </li>
+
+  <li class="pc-h-item">
+    <a href="javascript:" class="pc-head-link arrow-none me-0" ngbDropdownToggle>
+      <i antIcon type="windows" theme="outline"></i>
+    </a>
+  </li>
+
+  <!-- Nome Igreja -->
+
+  <li class="dropdown pc-h-item">
+    <a href="javascript:" class="pc-head-link me-0">
+      <i antIcon type="check-circle" theme="outline"></i>
+    </a>
+    <span class="f-w-400 f-10 ">{{ nomeIgreja }}</span>
+  </li>
+
+  <li class="dropdown pc-h-item">
+   @if (perfil !== 'ADMIN') {
+    <a href="javascript:" class="pc-head-link me-0" (click)="logout()">
+     <span>Sair</span>
+    </a>
+  }
+  </li>
+
+  <!-- Tela Cheia -->
+
+
+  <li class="dropdown pc-h-item header-user-profile mb-0 " ngbDropdown>
+    @if (perfil === 'ADMIN') {
+    <a href="javascript:" class="pc-head-link user-login-info dropdown-toggle arrow-none me-0" ngbDropdownToggle>
+      <i antIcon type="menu-unfold" theme="outline" class="text-primary "></i>
+    </a>
+    }
+    <div class="dropdown-menu dropdown-user-profile dropdown-menu-end pc-h-dropdown " style="padding-top: 0px;" ngbDropdownMenu>
+      <div class="dropdown-header mt-0 mb-0 bg-primary " style="border-radius: 6px;">
+        <div class=" d-flex mb-0">
+          <div class=" text-left ">
+            <h6 class="mb-2 mt-2 text-white">Área do administrador</h6>
+          </div>
+        </div>
+      </div>
+      <ul ngbNav #nav="ngbNav" class="nav drp-tabs nav-fill nav-tabs">
+        <li ngbNavItem="1">
+          <a ngbNavLink>
+            <i antIcon theme="outline" type="windows" class="me-2"></i>
+            Cadastro
+          </a>
+          <ng-template ngbNavContent>
+            @for (task of profile; track task) {
+            <div>
+              <a href="javascript:" class="dropdown-item">
+                <i class="text-muted" antIcon theme="outline" type="{{ task.icon }}"></i>
+                <span>{{ task.title }}</span>
+              </a>
+            </div>
+            }
+            <div>
+              <a href="javascript:" class="dropdown-item" (click)="logout()">
+                <i class="text-muted" antIcon theme="outline" type="setting"></i>
+                <span>Logout</span>
+              </a>
+            </div>
+            <div>
+              <a href="javascript:" class="dropdown-item" (click)="logout()">
+                <i class="text-muted" antIcon theme="outline" type="logout"></i>
+                <span>Logout</span>
+              </a>
+            </div>
+          </ng-template>
+        </li>
+        <li ngbNavItem="2">
+          <a ngbNavLink>
+            <i class="me-2" antIcon theme="outline" type="setting"></i>
+            Configuração
+          </a>
+          <ng-template ngbNavContent>
+            @for (task of setting; track task) {
+            <div>
+              <a href="javascript:" class="dropdown-item">
+                <i class="text-muted" antIcon theme="outline" type="{{ task.icon }}"></i>
+                <span>{{ task.title }}</span>
+              </a>
+            </div>
+            }
+          </ng-template>
+        </li>
+      </ul>
+      <div [ngbNavOutlet]="nav"></div>
+    </div>
+  </li>
+</ul>
+<!-- [Mobile Media Block end] -->

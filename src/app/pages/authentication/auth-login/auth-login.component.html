@@ -1,0 +1,99 @@
+<div class="auth-main">
+  <div class="auth-wrapper v3">
+    <div class="auth-form">
+      <div class="auth-header">
+        <!-- <a href="javascript:"><img src="assets/images/logo-dark.svg" alt="theme logo" /></a> -->
+      </div>
+      <div class="my-5 mb-5">
+        <div class="card my-5 mb-5">
+          <div class="card-body mb-0 my-2" >
+            <div class="text-center mt-2 mb-2">
+                  <img src="assets/images/logo/login-1.jpg" alt="logo" class="img-fluid mb-2"><br>
+                  <span style="font-size: x-large;">Login</span>
+              </div>
+            <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+              <div class="form-group ">
+                <label class="form-label mb-1" for="email">E-mail</label>
+                <input
+                  type="email"
+                  id="email"  
+                  formControlName="email"
+                  class="form-control form-control-sm"
+                  [ngClass]="{ 'is-invalid': submitted && formValues?.['email'].errors }"
+                />
+                @if (submitted && formValues?.['email'].errors) {
+                  <div class="invalid-feedback">
+                    @if (formValues?.['email'].errors.required) {
+                      <div>email  é obrigatório</div>
+                    }
+                  </div>
+                }
+              </div>
+              <div class="form-group mb-3">
+                <label class="form-label mb-1"  for="password">Senha</label>
+                <input
+                  type="{{ showPassword ? 'text' : 'password' }}"
+                  id="password"
+                  formControlName="password"
+                  class="form-control form-control-sm"
+                  [ngClass]="{ 'is-invalid': submitted && formValues?.['password'].errors }"
+                />
+                @if (loginForm.controls['password'].value) {
+                  <i
+                    antIcon
+                    theme="outline"
+                    type="{{ showPassword ? 'eye' : 'eye-invisible' }}"
+                    id="togglePassword"
+                    (click)="togglePasswordVisibility()"
+                    class=" mt-5  mr-3"
+                  ></i>
+                }
+
+                @if (submitted && formValues?.['password'].errors) {
+                  <div class="invalid-feedback">
+                    @if (formValues?.['password'].errors.required) {
+                      <div>Senha é necessária</div>
+                    }
+                  </div>
+                }
+              </div>
+              <div class="d-grid mt-4  mb-2">
+                <button class="btn btn-primary">Login</button>
+              </div>
+              @if (error) {
+                <div class="alert alert-danger mt-3 mb-0">{{ error }}</div>
+              }
+            </form>
+            <div class="row my-3">
+              @for (platform of socialMedia; track platform) {
+                <div class="col-4">
+                  <div class="d-grid">
+                    <button type="button" class="btn mt-3 btn-light-primary bg-light social-button text-primary">
+                      <img [src]="'assets/images/authentication/' + platform.logo" [alt]="platform.name + ' logo'" />
+                      <span class="d-none d-sm-inline-block">{{ platform.name }}</span>
+                    </button>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+        </div>><br><br><br><br><br><br>
+      <div class="auth-footer row mt-5">
+        <div class="col">
+          <p class="m-0 text-light">
+            Copyright ©
+            <a>L.I - Souza</a>
+          </p>
+        </div>
+        <div class="col-auto my-1 footer">
+          <ul class="list-inline footer-link my-0">
+            <li class="list-inline-item me-4 text-white"><span href="#" target="_blank">Home</span></li>
+            <li class="list-inline-item me-4 text-white "><span href="#" target="_blank">Privacy Policy</span></li>
+            <li class="list-inline-item text-white"><span class="text-primary">Contato</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
